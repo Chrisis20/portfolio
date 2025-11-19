@@ -1,188 +1,5 @@
 // ==================== //
-// Smooth Scrolling     //
-// ==================== //
-
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-            target.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-            });
-        }
-    });
-});
-
-// ==================== //
-// Navbar Scroll Effect //
-// ==================== //
-
-const navbar = document.querySelector('.navbar');
-let lastScroll = 0;
-
-window.addEventListener('scroll', () => {
-    const currentScroll = window.pageYOffset;
-
-    if (currentScroll > 100) {
-        navbar.style.background = 'rgba(10, 10, 10, 0.95)';
-        navbar.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.5)';
-    } else {
-        navbar.style.background = 'rgba(10, 10, 10, 0.8)';
-        navbar.style.boxShadow = 'none';
-    }
-
-    lastScroll = currentScroll;
-});
-
-// ==================== //
-// Intersection Observer//
-// ==================== //
-
-const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -100px 0px'
-};
-
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.style.opacity = '1';
-            entry.target.style.transform = 'translateY(0)';
-        }
-    });
-}, observerOptions);
-
-// Observe all sections
-document.querySelectorAll('section').forEach(section => {
-    section.style.opacity = '0';
-    section.style.transform = 'translateY(30px)';
-    section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-    observer.observe(section);
-});
-
-// ==================== //
-// Active Nav Link      //
-// ==================== //
-
-const sections = document.querySelectorAll('section[id]');
-const navLinks = document.querySelectorAll('.nav-link');
-
-function setActiveLink() {
-    let current = '';
-
-    sections.forEach(section => {
-        const sectionTop = section.offsetTop;
-        const sectionHeight = section.clientHeight;
-
-        if (window.pageYOffset >= sectionTop - 200) {
-            current = section.getAttribute('id');
-        }
-    });
-
-    navLinks.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href') === `#${current}`) {
-            link.classList.add('active');
-        }
-    });
-}
-
-window.addEventListener('scroll', setActiveLink);
-
-// ==================== //
-// Dynamic Typing Effect//
-// ==================== //
-
-const titles = [
-    'Full Stack Developer',
-    'UI/UX Designer',
-    'Problem Solver',
-    'Creative Thinker'
-];
-
-let titleIndex = 0;
-let charIndex = 0;
-let isDeleting = false;
-const titleElement = document.querySelector('.title');
-const typingSpeed = 100;
-const deletingSpeed = 50;
-const pauseTime = 2000;
-
-function typeTitle() {
-    const currentTitle = titles[titleIndex];
-
-    if (isDeleting) {
-        titleElement.textContent = currentTitle.substring(0, charIndex - 1);
-        charIndex--;
-    } else {
-        titleElement.textContent = currentTitle.substring(0, charIndex + 1);
-        charIndex++;
-    }
-
-    let timeout = isDeleting ? deletingSpeed : typingSpeed;
-
-    if (!isDeleting && charIndex === currentTitle.length) {
-        timeout = pauseTime;
-        isDeleting = true;
-    } else if (isDeleting && charIndex === 0) {
-        isDeleting = false;
-        titleIndex = (titleIndex + 1) % titles.length;
-        timeout = 500;
-    }
-
-    setTimeout(typeTitle, timeout);
-}
-
-// Start typing effect after page loads
-window.addEventListener('load', () => {
-    setTimeout(typeTitle, 1000);
-});
-
-// ==================== //
-// Parallax Effect      //
-// ==================== //
-
-window.addEventListener('scroll', () => {
-    const scrolled = window.pageYOffset;
-    const heroContent = document.querySelector('.hero-content');
-
-    if (heroContent) {
-        heroContent.style.transform = `translateY(${scrolled * 0.3}px)`;
-        heroContent.style.opacity = 1 - (scrolled / 600);
-    }
-});
-
-// ==================== //
-// Skill Tags Animation //
-// ==================== //
-
-const skillTags = document.querySelectorAll('.tag');
-
-skillTags.forEach((tag, index) => {
-    tag.style.animationDelay = `${index * 0.05}s`;
-});
-
-// ==================== //
-// Project Cards Hover  //
-// ==================== //
-
-const projectCards = document.querySelectorAll('.project-card');
-
-projectCards.forEach(card => {
-    card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-
-        card.style.setProperty('--mouse-x', `${x}px`);
-        card.style.setProperty('--mouse-y', `${y}px`);
-    });
-});
-
-// ==================== //
-// Cursor Effect        //
+// Custom Cursor        //
 // ==================== //
 
 const cursor = document.createElement('div');
@@ -192,52 +9,6 @@ document.body.appendChild(cursor);
 const cursorFollower = document.createElement('div');
 cursorFollower.className = 'cursor-follower';
 document.body.appendChild(cursorFollower);
-
-// Add cursor styles
-const style = document.createElement('style');
-style.textContent = `
-    .cursor {
-        width: 10px;
-        height: 10px;
-        border: 2px solid var(--accent-primary);
-        border-radius: 50%;
-        position: fixed;
-        pointer-events: none;
-        z-index: 9999;
-        transition: transform 0.1s ease;
-        display: none;
-    }
-
-    .cursor-follower {
-        width: 40px;
-        height: 40px;
-        border: 1px solid var(--accent-primary);
-        border-radius: 50%;
-        position: fixed;
-        pointer-events: none;
-        z-index: 9998;
-        transition: transform 0.15s ease, width 0.2s ease, height 0.2s ease;
-        opacity: 0.5;
-        display: none;
-    }
-
-    @media (min-width: 769px) {
-        .cursor,
-        .cursor-follower {
-            display: block;
-        }
-    }
-
-    .cursor.hover {
-        transform: scale(1.5);
-    }
-
-    .cursor-follower.hover {
-        width: 60px;
-        height: 60px;
-    }
-`;
-document.head.appendChild(style);
 
 let mouseX = 0;
 let mouseY = 0;
@@ -268,7 +39,7 @@ function animateCursor() {
 animateCursor();
 
 // Hover effect on interactive elements
-const interactiveElements = document.querySelectorAll('a, button, .project-card, .skill-category, .contact-card');
+const interactiveElements = document.querySelectorAll('a, button, .project-card, .stat-item, .tag, .contact-item');
 
 interactiveElements.forEach(el => {
     el.addEventListener('mouseenter', () => {
@@ -283,12 +54,110 @@ interactiveElements.forEach(el => {
 });
 
 // ==================== //
+// Project Card Hover   //
+// ==================== //
+
+const projectCards = document.querySelectorAll('.project-card');
+
+projectCards.forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        card.style.setProperty('--mouse-x', `${x}px`);
+        card.style.setProperty('--mouse-y', `${y}px`);
+    });
+});
+
+// ==================== //
+// Smooth Scroll        //
+// ==================== //
+
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+            target.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+    });
+});
+
+// ==================== //
+// Stats Animation      //
+// ==================== //
+
+const statItems = document.querySelectorAll('.stat-item');
+
+statItems.forEach((item, index) => {
+    item.style.opacity = '0';
+    item.style.transform = 'translateY(20px)';
+
+    setTimeout(() => {
+        item.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+        item.style.opacity = '1';
+        item.style.transform = 'translateY(0)';
+    }, 100 * index);
+});
+
+// ==================== //
+// Skill Tags Animation //
+// ==================== //
+
+const skillTags = document.querySelectorAll('.tag');
+
+const observerOptions = {
+    threshold: 0.5,
+    rootMargin: '0px'
+};
+
+const tagObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+        }
+    });
+}, observerOptions);
+
+skillTags.forEach((tag, index) => {
+    tag.style.opacity = '0';
+    tag.style.transform = 'translateY(10px)';
+    tag.style.transition = `opacity 0.4s ease ${index * 0.03}s, transform 0.4s ease ${index * 0.03}s`;
+    tagObserver.observe(tag);
+});
+
+// ==================== //
+// Project Cards Fade   //
+// ==================== //
+
+const projectCardObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+        }
+    });
+}, observerOptions);
+
+projectCards.forEach((card, index) => {
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(20px)';
+    card.style.transition = `opacity 0.5s ease ${index * 0.1}s, transform 0.5s ease ${index * 0.1}s`;
+    projectCardObserver.observe(card);
+});
+
+// ==================== //
 // Console Message      //
 // ==================== //
 
-console.log('%c👋 Hey there!', 'color: #00f5ff; font-size: 24px; font-weight: bold;');
-console.log('%cLooking at the code? I like your style!', 'color: #00d9ff; font-size: 14px;');
-console.log('%cLet\'s connect: your.email@example.com', 'color: #b4b4b4; font-size: 12px;');
+console.log('%c🎮 Roblox Developer Portfolio', 'color: #a855f7; font-size: 24px; font-weight: bold;');
+console.log('%cBuilding the metaverse, one script at a time.', 'color: #c084fc; font-size: 14px;');
+console.log('%cLooking to collaborate? Let\'s connect!', 'color: #b4b4b4; font-size: 12px;');
 
 // ==================== //
 // Performance Monitor  //
@@ -303,3 +172,59 @@ if (window.performance) {
         }, 0);
     });
 }
+
+// ==================== //
+// Button Click Effects //
+// ==================== //
+
+const buttons = document.querySelectorAll('.btn');
+
+buttons.forEach(button => {
+    button.addEventListener('click', function(e) {
+        if (this.getAttribute('href') === '#') {
+            e.preventDefault();
+
+            // Create ripple effect
+            const ripple = document.createElement('span');
+            const rect = this.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            const x = e.clientX - rect.left - size / 2;
+            const y = e.clientY - rect.top - size / 2;
+
+            ripple.style.width = ripple.style.height = size + 'px';
+            ripple.style.left = x + 'px';
+            ripple.style.top = y + 'px';
+            ripple.classList.add('ripple');
+
+            this.appendChild(ripple);
+
+            setTimeout(() => ripple.remove(), 600);
+        }
+    });
+});
+
+// Add ripple styles
+const style = document.createElement('style');
+style.textContent = `
+    .btn {
+        position: relative;
+        overflow: hidden;
+    }
+
+    .ripple {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.3);
+        transform: scale(0);
+        animation: ripple-animation 0.6s ease-out;
+        pointer-events: none;
+    }
+
+    @keyframes ripple-animation {
+        to {
+            transform: scale(2);
+            opacity: 0;
+        }
+    }
+`;
+document.head.appendChild(style);

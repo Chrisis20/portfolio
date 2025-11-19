@@ -3,240 +3,176 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio - Your Name</title>
+    <title>Roblox Studio Developer - Your Name</title>
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="#home" class="logo">&lt;YourName /&gt;</a>
-            <ul class="nav-menu">
-                <li><a href="#about" class="nav-link">About</a></li>
-                <li><a href="#skills" class="nav-link">Skills</a></li>
-                <li><a href="#projects" class="nav-link">Projects</a></li>
-                <li><a href="#contact" class="nav-link">Contact</a></li>
-            </ul>
-        </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="hero-content">
-            <div class="hero-text">
-                <p class="greeting">Hi, I'm</p>
+    <div class="portfolio-container">
+        <!-- Left Panel - Main Info -->
+        <div class="left-panel">
+            <div class="hero-section">
+                <div class="avatar">
+                    <div class="avatar-glow"></div>
+                    <span class="avatar-text">👤</span>
+                </div>
                 <h1 class="name">Your Name</h1>
-                <h2 class="title">Full Stack Developer & Designer</h2>
-                <p class="description">I craft beautiful, functional, and user-centered digital experiences.</p>
-                <div class="hero-cta">
-                    <a href="#projects" class="btn btn-primary">View My Work</a>
-                    <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+                <h2 class="role">Roblox Studio Developer</h2>
+                <p class="tagline">Building immersive experiences in the metaverse</p>
+
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-value">50+</div>
+                        <div class="stat-label">Games Created</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">10M+</div>
+                        <div class="stat-label">Total Visits</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">5+</div>
+                        <div class="stat-label">Years Experience</div>
+                    </div>
+                </div>
+
+                <div class="cta-buttons">
+                    <a href="#" class="btn btn-primary">View Portfolio</a>
+                    <a href="#" class="btn btn-secondary">Contact Me</a>
                 </div>
             </div>
-            <div class="hero-visual">
-                <div class="code-block">
-                    <div class="code-header">
-                        <span class="dot red"></span>
-                        <span class="dot yellow"></span>
-                        <span class="dot green"></span>
-                    </div>
-                    <div class="code-content">
-                        <code>
-                            <span class="keyword">const</span> <span class="variable">developer</span> = {<br>
-                            &nbsp;&nbsp;<span class="property">name</span>: <span class="string">'Your Name'</span>,<br>
-                            &nbsp;&nbsp;<span class="property">role</span>: <span class="string">'Full Stack Dev'</span>,<br>
-                            &nbsp;&nbsp;<span class="property">passion</span>: <span class="string">'Building Cool Stuff'</span>,<br>
-                            &nbsp;&nbsp;<span class="property">available</span>: <span class="boolean">true</span><br>
-                            };
-                        </code>
-                    </div>
-                </div>
+
+            <div class="about-section">
+                <h3 class="section-heading">About Me</h3>
+                <p>Passionate Roblox developer specializing in creating engaging gameplay mechanics, optimized scripts, and stunning UI/UX. I bring creative visions to life with clean code and innovative solutions.</p>
             </div>
-        </div>
-        <div class="scroll-indicator">
-            <span>Scroll Down</span>
-            <div class="scroll-arrow"></div>
-        </div>
-    </section>
 
-    <!-- About Section -->
-    <section id="about" class="about">
-        <div class="container">
-            <h2 class="section-title">About Me</h2>
-            <div class="about-content">
-                <div class="about-text">
-                    <p class="highlight">I'm a passionate developer who loves turning ideas into reality.</p>
-                    <p>With expertise in modern web technologies and a keen eye for design, I create applications that not only work flawlessly but also provide exceptional user experiences. I'm constantly learning and staying up-to-date with the latest technologies and best practices.</p>
-                    <p>When I'm not coding, you'll find me exploring new technologies, contributing to open source, or sharing knowledge with the developer community.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills" class="skills">
-        <div class="container">
-            <h2 class="section-title">Technical Skills</h2>
-            <div class="skills-grid">
-                <div class="skill-category">
-                    <h3>Frontend</h3>
-                    <div class="skill-tags">
-                        <span class="tag">React</span>
-                        <span class="tag">Vue.js</span>
-                        <span class="tag">TypeScript</span>
-                        <span class="tag">JavaScript</span>
-                        <span class="tag">HTML5</span>
-                        <span class="tag">CSS3</span>
-                        <span class="tag">Tailwind</span>
-                        <span class="tag">Next.js</span>
-                    </div>
-                </div>
-                <div class="skill-category">
-                    <h3>Backend</h3>
-                    <div class="skill-tags">
-                        <span class="tag">Node.js</span>
-                        <span class="tag">Python</span>
-                        <span class="tag">Express</span>
-                        <span class="tag">PostgreSQL</span>
-                        <span class="tag">MongoDB</span>
-                        <span class="tag">REST APIs</span>
-                        <span class="tag">GraphQL</span>
-                    </div>
-                </div>
-                <div class="skill-category">
-                    <h3>Tools & Others</h3>
-                    <div class="skill-tags">
-                        <span class="tag">Git</span>
-                        <span class="tag">Docker</span>
-                        <span class="tag">AWS</span>
-                        <span class="tag">CI/CD</span>
-                        <span class="tag">Figma</span>
-                        <span class="tag">Linux</span>
-                        <span class="tag">Agile</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects" class="projects">
-        <div class="container">
-            <h2 class="section-title">Featured Projects</h2>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <div class="project-header">
-                        <div class="project-icon">📱</div>
-                        <div class="project-links">
-                            <a href="#" class="project-link">GitHub</a>
-                            <a href="#" class="project-link">Live Demo</a>
-                        </div>
-                    </div>
-                    <h3 class="project-title">E-Commerce Platform</h3>
-                    <p class="project-description">A full-stack e-commerce solution with real-time inventory, payment processing, and admin dashboard.</p>
-                    <div class="project-tech">
-                        <span class="tech-tag">React</span>
-                        <span class="tech-tag">Node.js</span>
-                        <span class="tech-tag">MongoDB</span>
-                        <span class="tech-tag">Stripe</span>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-header">
-                        <div class="project-icon">🚀</div>
-                        <div class="project-links">
-                            <a href="#" class="project-link">GitHub</a>
-                            <a href="#" class="project-link">Live Demo</a>
-                        </div>
-                    </div>
-                    <h3 class="project-title">Task Management App</h3>
-                    <p class="project-description">Collaborative task management tool with real-time updates, team workspaces, and analytics.</p>
-                    <div class="project-tech">
-                        <span class="tech-tag">Vue.js</span>
-                        <span class="tech-tag">Firebase</span>
-                        <span class="tech-tag">Tailwind</span>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-header">
-                        <div class="project-icon">🎨</div>
-                        <div class="project-links">
-                            <a href="#" class="project-link">GitHub</a>
-                            <a href="#" class="project-link">Live Demo</a>
-                        </div>
-                    </div>
-                    <h3 class="project-title">Design System Library</h3>
-                    <p class="project-description">Comprehensive component library with documentation, theming support, and accessibility features.</p>
-                    <div class="project-tech">
-                        <span class="tech-tag">React</span>
-                        <span class="tech-tag">TypeScript</span>
-                        <span class="tech-tag">Storybook</span>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-header">
-                        <div class="project-icon">📊</div>
-                        <div class="project-links">
-                            <a href="#" class="project-link">GitHub</a>
-                            <a href="#" class="project-link">Live Demo</a>
-                        </div>
-                    </div>
-                    <h3 class="project-title">Analytics Dashboard</h3>
-                    <p class="project-description">Real-time analytics platform with interactive charts, data visualization, and custom reporting.</p>
-                    <div class="project-tech">
-                        <span class="tech-tag">Next.js</span>
-                        <span class="tech-tag">D3.js</span>
-                        <span class="tech-tag">PostgreSQL</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <h2 class="section-title">Get In Touch</h2>
-            <div class="contact-content">
-                <p class="contact-intro">I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.</p>
-                <div class="contact-methods">
-                    <a href="mailto:your.email@example.com" class="contact-card">
-                        <div class="contact-icon">📧</div>
-                        <h3>Email</h3>
-                        <p>your.email@example.com</p>
+            <div class="contact-section">
+                <h3 class="section-heading">Get In Touch</h3>
+                <div class="contact-links">
+                    <a href="https://www.roblox.com/users/YOUR_ID" class="contact-item" target="_blank">
+                        <span class="icon">🎮</span>
+                        <span>Roblox Profile</span>
                     </a>
-                    <a href="https://linkedin.com/in/yourprofile" class="contact-card" target="_blank">
-                        <div class="contact-icon">💼</div>
-                        <h3>LinkedIn</h3>
-                        <p>/in/yourprofile</p>
+                    <a href="https://discord.gg/your-server" class="contact-item" target="_blank">
+                        <span class="icon">💬</span>
+                        <span>Discord</span>
                     </a>
-                    <a href="https://github.com/yourusername" class="contact-card" target="_blank">
-                        <div class="contact-icon">💻</div>
-                        <h3>GitHub</h3>
-                        <p>@yourusername</p>
+                    <a href="mailto:your.email@example.com" class="contact-item">
+                        <span class="icon">📧</span>
+                        <span>Email</span>
                     </a>
-                    <a href="https://twitter.com/yourhandle" class="contact-card" target="_blank">
-                        <div class="contact-icon">🐦</div>
-                        <h3>Twitter</h3>
-                        <p>@yourhandle</p>
+                    <a href="https://twitter.com/yourhandle" class="contact-item" target="_blank">
+                        <span class="icon">🐦</span>
+                        <span>Twitter</span>
                     </a>
                 </div>
             </div>
         </div>
-    </section>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2024 Your Name. Crafted with passion and code.</p>
+        <!-- Right Panel - Skills & Projects -->
+        <div class="right-panel">
+            <!-- Skills Section -->
+            <div class="skills-section">
+                <h3 class="section-heading">Skills & Expertise</h3>
+                <div class="skills-container">
+                    <div class="skill-group">
+                        <h4>Scripting</h4>
+                        <div class="skill-tags">
+                            <span class="tag">Luau</span>
+                            <span class="tag">OOP</span>
+                            <span class="tag">Module Scripts</span>
+                            <span class="tag">RemoteEvents</span>
+                            <span class="tag">Datastores</span>
+                        </div>
+                    </div>
+                    <div class="skill-group">
+                        <h4>Game Development</h4>
+                        <div class="skill-tags">
+                            <span class="tag">Combat Systems</span>
+                            <span class="tag">AI Pathfinding</span>
+                            <span class="tag">Animations</span>
+                            <span class="tag">VFX</span>
+                            <span class="tag">Game Mechanics</span>
+                        </div>
+                    </div>
+                    <div class="skill-group">
+                        <h4>UI/UX & Design</h4>
+                        <div class="skill-tags">
+                            <span class="tag">UI Design</span>
+                            <span class="tag">GUI Scripting</span>
+                            <span class="tag">3D Modeling</span>
+                            <span class="tag">Blender</span>
+                            <span class="tag">Photoshop</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projects Section -->
+            <div class="projects-section">
+                <h3 class="section-heading">Featured Projects</h3>
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <div class="project-header">
+                            <span class="project-icon">⚔️</span>
+                            <span class="project-visits">2.5M+ visits</span>
+                        </div>
+                        <h4 class="project-title">Combat Arena</h4>
+                        <p class="project-desc">Fast-paced PvP game with custom combat mechanics and ranking system</p>
+                        <div class="project-tags">
+                            <span class="mini-tag">Combat</span>
+                            <span class="mini-tag">Datastores</span>
+                            <span class="mini-tag">Leaderboards</span>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-header">
+                            <span class="project-icon">🏝️</span>
+                            <span class="project-visits">5M+ visits</span>
+                        </div>
+                        <h4 class="project-title">Island Survival</h4>
+                        <p class="project-desc">Open-world survival with crafting, building, and multiplayer co-op</p>
+                        <div class="project-tags">
+                            <span class="mini-tag">Survival</span>
+                            <span class="mini-tag">Building</span>
+                            <span class="mini-tag">AI</span>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-header">
+                            <span class="project-icon">🎯</span>
+                            <span class="project-visits">1.8M+ visits</span>
+                        </div>
+                        <h4 class="project-title">Tower Defense+</h4>
+                        <p class="project-desc">Strategic tower defense with unique upgrade paths and boss battles</p>
+                        <div class="project-tags">
+                            <span class="mini-tag">Strategy</span>
+                            <span class="mini-tag">Pathfinding</span>
+                            <span class="mini-tag">VFX</span>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-header">
+                            <span class="project-icon">🏃</span>
+                            <span class="project-visits">3.2M+ visits</span>
+                        </div>
+                        <h4 class="project-title">Obby Master</h4>
+                        <p class="project-desc">Challenging obstacle course with checkpoints and time trials</p>
+                        <div class="project-tags">
+                            <span class="mini-tag">Platformer</span>
+                            <span class="mini-tag">Speedrun</span>
+                            <span class="mini-tag">UI/UX</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-    </footer>
+    </div>
 
     <script src="script.js"></script>
 </body>
